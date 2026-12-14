@@ -26,7 +26,6 @@ var portHost = "1024"
 
 func _ready() -> void:
 	textIP.text = startGameSignal.ip
-	creditButton.visible = true
 
 func _on_host_pressed() -> void:
 	isHost = 1

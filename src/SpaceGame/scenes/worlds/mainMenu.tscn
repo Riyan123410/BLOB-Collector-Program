@@ -1,9 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://sdvgbbg6mmo1"]
+[gd_scene load_steps=4 format=3 uid="uid://sdvgbbg6mmo1"]
 
 [ext_resource type="Script" uid="uid://dbmwdlytuhpeq" path="res://scripts/sceneScripts/mainMenu.gd" id="1_8poju"]
 [ext_resource type="Texture2D" uid="uid://bb60pj7mn08fk" path="res://models/image.png" id="2_fv6xl"]
 [ext_resource type="Texture2D" uid="uid://bnseu30hswvhe" path="res://models/download.png" id="3_02dtv"]
-[ext_resource type="Texture2D" uid="uid://sibc0oa2rq73" path="res://models/credits.png" id="4_ye7im"]
 
 [node name="MainMenu" type="Node2D" node_paths=PackedStringArray("textIP", "textPort", "textPortHost", "joinlobbyButton", "hostLobbyButton", "hostButton", "joinButton", "creditsImage", "exitButton", "creditButton")]
 script = ExtResource("1_8poju")
@@ -14,9 +13,9 @@ joinlobbyButton = NodePath("CanvasLayer/joinLobby")
 hostLobbyButton = NodePath("CanvasLayer/hostLobby")
 hostButton = NodePath("CanvasLayer/Host")
 joinButton = NodePath("CanvasLayer/Join")
-creditsImage = NodePath("CanvasLayer/TextureRect")
+creditsImage = NodePath("")
 exitButton = NodePath("CanvasLayer/exit")
-creditButton = NodePath("CanvasLayer/credits")
+creditButton = NodePath("")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -125,25 +124,6 @@ theme_override_font_sizes/font_size = 32
 text = "Host"
 metadata/_edit_use_anchors_ = true
 
-[node name="credits" type="Button" parent="CanvasLayer"]
-anchors_preset = -1
-anchor_left = 0.8177083
-anchor_top = 0.8657407
-anchor_right = 0.9809028
-anchor_bottom = 0.9583333
-grow_horizontal = 0
-grow_vertical = 0
-text = "Credits"
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
-visible = false
-anchors_preset = -1
-anchor_right = 1.0052084
-anchor_bottom = 1.0108025
-texture = ExtResource("4_ye7im")
-expand_mode = 1
-metadata/_edit_use_anchors_ = true
-
 [node name="exit" type="Button" parent="CanvasLayer"]
 visible = false
 anchors_preset = 1
@@ -161,5 +141,4 @@ text = "X"
 [connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="CanvasLayer/joinLobby" to="." method="_on_join_lobby_pressed"]
 [connection signal="pressed" from="CanvasLayer/hostLobby" to="." method="_on_host_lobby_pressed"]
-[connection signal="pressed" from="CanvasLayer/credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="CanvasLayer/exit" to="." method="_on_exit_pressed"]
