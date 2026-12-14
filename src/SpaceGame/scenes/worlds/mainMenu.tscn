@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bb60pj7mn08fk" path="res://models/image.png" id="2_fv6xl"]
 [ext_resource type="Texture2D" uid="uid://bnseu30hswvhe" path="res://models/download.png" id="3_02dtv"]
 
-[node name="MainMenu" type="Node2D" node_paths=PackedStringArray("textIP", "textPort", "textPortHost", "joinlobbyButton", "hostLobbyButton", "hostButton", "joinButton", "creditsImage", "exitButton", "creditButton")]
+[node name="MainMenu" type="Node2D" node_paths=PackedStringArray("textIP", "textPort", "textPortHost", "joinlobbyButton", "hostLobbyButton", "hostButton", "joinButton", "exitButton")]
 script = ExtResource("1_8poju")
 textIP = NodePath("CanvasLayer/IP")
 textPort = NodePath("CanvasLayer/Port")
@@ -13,9 +13,7 @@ joinlobbyButton = NodePath("CanvasLayer/joinLobby")
 hostLobbyButton = NodePath("CanvasLayer/hostLobby")
 hostButton = NodePath("CanvasLayer/Host")
 joinButton = NodePath("CanvasLayer/Join")
-creditsImage = NodePath("")
 exitButton = NodePath("CanvasLayer/exit")
-creditButton = NodePath("")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
