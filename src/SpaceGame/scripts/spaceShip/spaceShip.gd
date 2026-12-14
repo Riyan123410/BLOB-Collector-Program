@@ -21,11 +21,16 @@ var steeringAcc = 5
 
 # movemnt
 var speed = 0
+var maxSpeed = 50
+var minSpeed = 10
+
 var tiltAcc = 0.3
 var acceleration = 5
-var brakeAcceleration = 0.01
+var brakeAcceleration = 0.1
 var maxTilt = 0.2
 var offset = 87.5
+
+var blackHolePull = Vector3.ZERO
 
 # SHIP VALUES
 var rent = 0
@@ -50,6 +55,7 @@ func _ready():
 func setValues(inputRent, inputFuel):
 	rent = inputRent
 	fuel = inputFuel
+	
 
 func _init_rollback():
 	rollback_synchronizer.process_settings()
@@ -104,9 +110,9 @@ func steer(directionLocal : int, delta : float):
 
 func move(delta: float, dir: float):
 	if dir == 1:
-		speed = 500
+		speed = maxSpeed
 	else:
-		speed = 10
+		speed = minSpeed
 
 	# -transform.basis.z is the forward dir
 	var targetVelocity = -global_transform.basis.z * speed
@@ -130,6 +136,9 @@ func move(delta: float, dir: float):
 		
 	rotation.x = move_toward(rotation.x, dir, tiltAcc * delta)
 	
+	# add the black hole pull
+	velocity += blackHolePull
+	
 	velocity *= NetworkTime.physics_factor
 	move_and_slide()
 	velocity /= NetworkTime.physics_factor
@@ -148,3 +157,6 @@ func continueCycle():
 	var buttonInstance = buttonScene.instantiate()
 	add_child(buttonInstance)
 	buttonInstance.position = Vector3(0, 0.134, 2.315)
+
+func addBlackHoleVelocity(velocityInput:Vector3):
+	blackHolePull = velocityInput

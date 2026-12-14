@@ -59,7 +59,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9286568, 0)
 shape = SubResource("CylinderShape3D_itxrd")
 
 [node name="ShapeCast3D" type="ShapeCast3D" parent="."]
-transform = Transform3D(-5.0000005, 1.0858558e-06, 0, -7.549791e-07, -7.1912975, 0, 0, 0, 5, 0, 0, 0)
+transform = Transform3D(-10, 2.1716216e-06, 0, -1.509958e-06, -14.382, 0, 0, 0, 10, 0, 0, 0)
 shape = SubResource("CylinderShape3D_mkwgi")
 collision_mask = 3
 collide_with_areas = true

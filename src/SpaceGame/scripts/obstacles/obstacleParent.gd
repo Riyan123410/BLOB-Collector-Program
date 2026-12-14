@@ -23,6 +23,7 @@ func _collideWithShip(hitbox):
 	if hitbox.overlaps_area(spaceShipArea):
 		sendStartSignal.die()
 		shrink_out()
+		return true
 
 func shrink_out() -> void:
 	# Asteroids shirink down to scale 1 before self deleting

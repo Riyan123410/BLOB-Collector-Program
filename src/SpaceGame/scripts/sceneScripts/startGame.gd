@@ -16,12 +16,14 @@ var fuel = 0
 @export var fuelLine : LineEdit
 @export var planetDistanceLine : LineEdit
 @export var seedLine : LineEdit
+@export var hpLine : LineEdit
 
 # line variables
 var oldRentText := ""
 var oldFuelText := ""
 var oldPlanetDistanceText := ""
 var oldSeedText := ""
+var oldHpText := ""
 
 func _ready() -> void:
 	sendStartSignal = $"/root/sceneSwitcher/startGameSignal"
@@ -29,14 +31,12 @@ func _ready() -> void:
 	fuelLine.text_changed.connect(fuelNum)
 	planetDistanceLine.text_changed.connect(planetNum)
 	seedLine.text_changed.connect(seedNum)
+	hpLine.text_changed.connect(HpNum)
 	setTextValues()
 
 func setTextValues():
 	var firstValue = sendStartSignal.getValues()[0]
 	var previousValue = sendStartSignal.getValues()[1]
-	
-	planetDistanceLine.text = str(previousValue[2] + 0.5)
-	oldPlanetDistanceText = planetDistanceLine.text
 	
 	rentLine.text = str(previousValue[0] + (firstValue[0]/2))
 	oldRentText = rentLine.text
@@ -44,11 +44,17 @@ func setTextValues():
 	fuelLine.text = str(previousValue[1] + (firstValue[1]/3))
 	oldFuelText = fuelLine.text
 	
+	planetDistanceLine.text = str(previousValue[2] + 150)
+	oldPlanetDistanceText = planetDistanceLine.text
+	
 	seedLine.text = str(randi())
 	oldSeedText = seedLine.text
+	
+	hpLine.text = "3"
+	oldHpText = str(3)
 
 func _onlyNumbers(text: String, oldText, object) -> String:
-	if text.is_empty() or text.is_valid_int():
+	if text.is_empty() or text.is_valid_float():
 		return text
 	else:
 		object.text = oldText
@@ -64,7 +70,7 @@ func _on_button_pressed() -> void:
 	fuel = int(oldFuelText)
 
 	# send signal and die
-	sendStartSignal.sendValues(rent, fuel, int(oldPlanetDistanceText))
+	sendStartSignal.sendValues(rent, fuel, int(oldPlanetDistanceText), int(oldHpText))
 	sendStartSignal.start()
 	queue_free()
 
@@ -76,3 +82,5 @@ func planetNum(text: String):
 	oldPlanetDistanceText = _onlyNumbers(text, oldPlanetDistanceText, planetDistanceLine)
 func seedNum(text: String):
 	oldSeedText = _onlyNumbers(text, oldSeedText, seedLine)
+func HpNum(text: String):
+	oldHpText = _onlyNumbers(text, oldHpText, hpLine)

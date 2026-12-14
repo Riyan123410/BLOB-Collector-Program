@@ -1,0 +1,58 @@
+[gd_scene load_steps=10 format=3 uid="uid://ct5vrnfwasho4"]
+
+[ext_resource type="Script" uid="uid://w6of5jki827u" path="res://scripts/obstacles/blackHole.gd" id="1_a565l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a565l"]
+albedo_color = Color(18.892157, 18.892157, 18.892157, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_fuhvp"]
+material = SubResource("StandardMaterial3D_a565l")
+outer_radius = 0.491
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fuhvp"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1dptd"]
+material = SubResource("StandardMaterial3D_fuhvp")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1dptd"]
+radius = 0.5382154
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_a565l"]
+radius = 2.1764324
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1dptd"]
+transparency = 1
+albedo_color = Color(0, 0, 1.3687965, 0.07450981)
+
+[sub_resource type="SphereMesh" id="SphereMesh_8bdge"]
+material = SubResource("StandardMaterial3D_1dptd")
+
+[node name="BlackHole" type="Node3D" node_paths=PackedStringArray("pullRange", "hitbox")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+script = ExtResource("1_a565l")
+pullRange = NodePath("pull area")
+hitbox = NodePath("Area3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("TorusMesh_fuhvp")
+
+[node name="black" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9792286, 0, 0, 0, -7.260994e-11, 0.97922856, 0, -0.0016611218, -4.280344e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_1dptd")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_1dptd")
+
+[node name="pull area" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="pull area"]
+shape = SubResource("SphereShape3D_a565l")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(4.5, 0, 0, 0, 4.5, 0, 0, 0, 4.5, 0, 0, 0)
+mesh = SubResource("SphereMesh_8bdge")

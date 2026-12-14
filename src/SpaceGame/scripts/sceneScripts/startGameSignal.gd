@@ -12,16 +12,21 @@ signal continueCycle()
 signal endGame()
 # die
 signal sendDie()
+# change colour
+signal changeColour(Color)
 
 # VARAIBLES THAT WILL BE CHANGED BY STARTGAME
 var randSeed = 0
 var distance = 0
 var firstValues = [0,0,0]
-var previousValues = [5,120,0]
+var previousValues = [10,120,0]
 
 # health
 var HP = 3
 var immunity = false
+
+# save join ip for later ue
+var ip = "127.0.0.1"
 
 func start():
 	rpc("RPCsignal", randSeed, distance)
@@ -35,12 +40,14 @@ func die():
 	await get_tree().create_timer(2.0).timeout
 	immunity = false
 
-func sendValues(rent, fuel, inputDistance):
-	HP = 3
+func leave():
+	emit_signal("sendDie")
+
+func sendValues(rent, fuel, inputDistance, HPinput):
 	if firstValues == [0,0,0]:
 		firstValues = [rent, fuel, inputDistance]
 	previousValues = [rent, fuel, inputDistance]
-	rpc("RPCsendValues", rent, fuel)
+	rpc("RPCsendValues", rent, fuel,HPinput)
 
 func getValues():
 	return [firstValues, previousValues]
@@ -70,5 +77,10 @@ func dieFunc():
 	emit_signal("sendDie")
 	
 @rpc("any_peer","call_local")
-func RPCsendValues(rent, fuel):
+func RPCsendValues(rent, fuel, HPinput):
+	HP = HPinput
 	emit_signal("shipValues", rent, fuel)
+
+
+func changeColourFunc(colour:Color):
+	emit_signal("changeColour", colour)

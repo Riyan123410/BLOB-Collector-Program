@@ -25,6 +25,12 @@ func start():
 	var a = finalPlanets.pick_random()
 	a = a.instantiate()
 	add_child(a)
-	var yDistance = randi_range(-10, 10)
-	a.global_position = Vector3(zeroOffset * distance * randi_range(-5, 5), zeroOffset + yDistance,zeroOffset * distance * randi_range(-5, 5))
-	#print(a.global_position)
+	
+	var center = Vector3(zeroOffset, zeroOffset, zeroOffset)
+	
+	var angle = randf() * TAU  # random angle from 0 to 2π
+
+	var x = cos(angle) * distance
+	var z = sin(angle) * distance
+
+	a.global_position = center + Vector3(x, randf_range(-50, 50), z)

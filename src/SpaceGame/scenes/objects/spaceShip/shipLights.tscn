@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dikulog8noglt"]
+
+[node name="ShipLights" type="Node3D"]
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="."]
+transform = Transform3D(-0.4999996, 0, -0.8660257, 0, 1, 0, 0.8660257, 0, -0.4999996, -2.0588303, 1.0921351, -0.5417273)
+light_size = 1.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="."]
+transform = Transform3D(-0.50000024, 0, 0.8660253, 0, 1, 0, -0.8660253, 0, -0.50000024, -1.1026869, 1.0536822, 1.9882203)
+light_size = 1.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="."]
+transform = Transform3D(0.49999994, 0, 0.8660255, 0, 1, 0, -0.8660255, 0, 0.49999994, -2.0106497, 1.4388505, 0.5352578)
+light_size = 1.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="."]
+transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 0.9436779, 1.2502798, -1.8795912)
+light_size = 1.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(-0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659259, 0, -0.25881907, 0, 2.3894672, 0)
+light_size = 1.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(-0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881907, 4.324481, 1.3332062, -1.0056534)
+light_energy = 5.0
+spot_attenuation = 0.0

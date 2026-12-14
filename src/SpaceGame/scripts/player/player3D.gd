@@ -20,11 +20,13 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 @export var camera: Camera3D
 @export var input : PlayerInput
 @onready var multiplayerSetup = $"../../../.."
+@export var model : MeshInstance3D
 #var spaceShip : CharacterBody3D
 var sendStartSignal : Node
 
 # ===== Interaction =====
 var lookAt : Node
+var usingAnything = false
 
 # ===== Multiplayer =====
 func _enter_tree():
@@ -33,23 +35,26 @@ func _enter_tree():
 func _ready():
 	if !is_multiplayer_authority():
 		return
-	await get_tree().process_frame
 	#spaceShip = $"/root/sceneSwitcher/world/stage/SpaceShip"
 	sendStartSignal = $"/root/sceneSwitcher/startGameSignal"
 	sendStartSignal.connect("startGame", Callable(self, "_setPause").bind(true))
 	sendStartSignal.connect("endGame", Callable(self, "die"))
 	sendStartSignal.connect("sendDie", Callable(self, "die"))
+	sendStartSignal.connect("changeColour", Callable(self, "changeColour"))
 	self.visible = !is_multiplayer_authority()
 	
+	# camera
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera.current = is_multiplayer_authority()
 	
+	# raycast
 	interactTrace.collide_with_areas = true
 	floor_stop_on_slope = true
 	
+	# reset pos
 	self.position = Vector3(0, 10, 0)
 	velocity = Vector3.ZERO
-		
+	
 # ===== Mouse input =====
 func _unhandled_input(event) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -59,9 +64,7 @@ func _unhandled_input(event) -> void:
 
 # ===== Movement =====
 func _physics_process(delta: float) -> void:
-	
-	if Input.is_action_just_pressed("pause"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
 	if Input.is_action_just_pressed("debug"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
@@ -108,14 +111,17 @@ func _physics_process(delta: float) -> void:
 
 # ===== Interaction =====
 func _process(_delta: float) -> void:
+	# checks
 	if !is_multiplayer_authority():
 		return
-	
 	lookAt = interactTrace.get_collider()
-	if lookAt != null:
-		lookAt = lookAt.get_parent()
-		if Input.is_action_just_pressed("interact") and lookAt.has_method("interactAction"):
-				lookAt.interactAction(self)
+	if lookAt == null:
+		return
+	lookAt = lookAt.get_parent()
+	
+	# now interact
+	if Input.is_action_just_pressed("interact") and lookAt.has_method("interactAction"):
+		lookAt.interactAction(self)
 
 # ===== Enable/Disable Movement =====
 func _setPause(setPause : bool):
@@ -134,5 +140,15 @@ func die():
 		rpc("sendDieAsServer", get_multiplayer_authority())
 
 @rpc("authority")
-func sendDieAsSerer(id):
+func sendDieAsServer(id):
 	multiplayerSetup.exitGame(id)
+
+func changeColour(newColour):
+	rpc("RPCchangeColour", newColour)
+
+@rpc("any_peer","call_local")
+func RPCchangeColour(colour):
+	var material := model.get_active_material(0)
+	material = material.duplicate()
+	material.albedo_color = colour
+	model.set_surface_override_material(0, material)

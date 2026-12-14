@@ -10,9 +10,14 @@ var peer = ENetMultiplayerPeer.new()
 @export var playerScene : PackedScene
 @export var spaceShip : Node3D
 @onready var sendStartSignal = $"/root/sceneSwitcher/startGameSignal"
+@export var pauseMenu : Control
 
 func _ready() -> void:
 	multiplayer.peer_disconnected.connect(onPeerDisconected)
+	
+	# connect to pause menu signals
+	pauseMenu.connect("resume", Callable(self, "resumeFunc"))
+	pauseMenu.connect("mainMenu", Callable(self, "mainMenuFunc"))
 
 func _process(_delta: float) -> void:
 	if loop:
@@ -24,7 +29,11 @@ func _process(_delta: float) -> void:
 			loop = false
 	
 	if Input.is_action_just_pressed("pause"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		if pauseMenu.is_visible_in_tree():
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		pauseMenu.visible = !pauseMenu.is_visible_in_tree()
 
 func runHost():
 	peer.create_server(portHost)
@@ -46,7 +55,8 @@ func deletePlayer(id):
 
 @rpc("any_peer", "call_local")
 func _deletePlayer(id):
-	get_node("stage/SpaceShip/" + str(id)).queue_free()
+	if get_node("stage/SpaceShip/" + str(id)) != null:
+		get_node("stage/SpaceShip/" + str(id)).queue_free()
 	
 func exitGame(id):
 	deletePlayer(id)
@@ -56,3 +66,10 @@ func onPeerDisconected(id):
 		sendStartSignal.die()
 		return
 	exitGame(id)
+
+func resumeFunc():
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	pauseMenu.visible = false
+
+func mainMenuFunc():
+	sendStartSignal.leave()

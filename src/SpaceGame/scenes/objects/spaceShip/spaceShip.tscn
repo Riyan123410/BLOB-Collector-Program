@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://dvymktxc782ww"]
+[gd_scene load_steps=24 format=4 uid="uid://dvymktxc782ww"]
 
 [ext_resource type="Script" uid="uid://bl0y5t31n1ify" path="res://scripts/spaceShip/spaceShip.gd" id="1_aoyv4"]
 [ext_resource type="PackedScene" uid="uid://bh5hhggtnwuwr" path="res://scenes/objects/spaceShip/shipSteeringWheel.tscn" id="2_mo5ks"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://862d7wjtk4eo" path="res://scenes/objects/spaceShip/spaceShipMoney.tscn" id="8_2j7bq"]
 [ext_resource type="PackedScene" uid="uid://ou3ypj5wdafi" path="res://scenes/objects/spaceShip/radar.tscn" id="8_q611x"]
 [ext_resource type="PackedScene" uid="uid://lp1s233fo7pm" path="res://scenes/objects/spaceShip/rentCounter.tscn" id="9_ugeow"]
+[ext_resource type="PackedScene" uid="uid://dikulog8noglt" path="res://scenes/objects/spaceShip/shipLights.tscn" id="11_kyy6t"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_juya5"]
 albedo_color = Color(0.21568628, 0.33333334, 0.40784314, 1)
@@ -51,8 +52,8 @@ height = 0.28386664
 radius = 3.819336
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_q611x"]
-height = 2.7334175
-radius = 2.909668
+height = 3.84229
+radius = 3.8325195
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2j7bq"]
 size = Vector3(14.719299, 11.957855, 13.294678)
@@ -160,7 +161,7 @@ transform = Transform3D(-1.6420516, 0, -3.7252903e-08, 0, 0.7958837, 0, 1.788139
 [node name="hitbox" type="Area3D" parent="."]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="hitbox"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2189465, 0)
+transform = Transform3D(1.0000012, 0, 0, 0, 1, 0, 0, 0, 1.0000012, 0, 2.0155797, 0)
 shape = SubResource("CylinderShape3D_q611x")
 
 [node name="deleteObstacles" type="Area3D" parent="."]
@@ -178,13 +179,6 @@ skeleton = NodePath("")
 transform = Transform3D(3.4008958, 0, 0, 0, 0.016068598, 0, 0, 0, 3.4008958, 0, 4.816825, 0)
 mesh = SubResource("CylinderMesh_kyy6t")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3894672, 0)
-light_energy = 2.0
-light_indirect_energy = 5.0
-omni_range = 20.0
-omni_attenuation = 0.0
-
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33725488, 1.1881862, -3.3443174)
 shape = SubResource("BoxShape3D_kyy6t")
@@ -200,3 +194,6 @@ shape = SubResource("BoxShape3D_kyy6t")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38057995, 1.3960342, 2.9299805)
 shape = SubResource("BoxShape3D_kyy6t")
+
+[node name="ShipLights" parent="." instance=ExtResource("11_kyy6t")]
+transform = Transform3D(-0.25881904, 0, -0.9659259, 0, 1, 0, 0.9659259, 0, -0.25881904, 0, 0, 0)

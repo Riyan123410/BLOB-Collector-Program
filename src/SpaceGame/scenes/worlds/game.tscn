@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dc8u5st0v7cuc"]
+[gd_scene load_steps=13 format=3 uid="uid://dc8u5st0v7cuc"]
 
 [ext_resource type="Script" uid="uid://dl2tp02e3ni50" path="res://scripts/sceneScripts/multiplayerSetup.gd" id="1_sxdjj"]
 [ext_resource type="PackedScene" uid="uid://dlamcauoiqauo" path="res://scenes/player/player.tscn" id="2_3wcec"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://d14hi38r3kvkl" path="res://scripts/obstacles/asteroidSpawner.gd" id="6_a0dhw"]
 [ext_resource type="Script" uid="uid://m3chqt37jbmq" path="res://scripts/nicePlanets/finalPlanetSpawner.gd" id="6_dek03"]
 [ext_resource type="Script" uid="uid://c6y7gda723uxq" path="res://scripts/obstacles/obstacleSpawner.gd" id="7_hr60g"]
+[ext_resource type="PackedScene" uid="uid://ce7wdudc28sxf" path="res://scenes/worlds/pauseMenu.tscn" id="9_7dmtp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nn8y0"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -24,17 +25,18 @@ sky = SubResource("Sky_dek03")
 tonemap_mode = 2
 glow_enabled = true
 
-[node name="world" type="Node3D" node_paths=PackedStringArray("spaceShip")]
+[node name="world" type="Node3D" node_paths=PackedStringArray("spaceShip", "pauseMenu")]
 script = ExtResource("1_sxdjj")
 playerScene = ExtResource("2_3wcec")
 spaceShip = NodePath("stage/SpaceShip")
+pauseMenu = NodePath("CanvasLayer/PauseMenu")
 
 [node name="stage" type="Node3D" parent="."]
 
 [node name="SpaceShip" parent="stage" instance=ExtResource("4_d4ef8")]
 
 [node name="Button" parent="stage/SpaceShip" instance=ExtResource("3_3wcec")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06791973, -0.45559257, 2.3152924)
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -0.06791973, -0.059612393, 2.3152924)
 
 [node name="asteroidSpawner" type="Node3D" parent="stage"]
 script = ExtResource("6_a0dhw")
@@ -49,6 +51,9 @@ script = ExtResource("7_hr60g")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="envrionment"]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 5.0
+light_indirect_energy = 16.0
+light_angular_distance = 10.0
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="envrionment"]
@@ -70,6 +75,9 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_pah46")
 expand_mode = 1
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("9_7dmtp")]
+visible = false
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://dlamcauoiqauo")

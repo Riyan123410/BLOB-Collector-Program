@@ -10,7 +10,13 @@ var asteroids = [
 	preload("res://scenes/objects/obstacles/asteroids/asteroid.tscn"),
 	preload("res://scenes/objects/obstacles/asteroids/asteroid.tscn"),
 	preload("res://scenes/objects/obstacles/asteroids/asteroid.tscn"),
-	preload("res://scenes/planets/resourcePlanets/resourcePlanet.tscn")
+	preload("res://scenes/objects/obstacles/asteroids/asteroid.tscn"),
+	preload("res://scenes/objects/obstacles/asteroids/asteroid.tscn"),
+	preload("res://scenes/planets/resourcePlanets/resourcePlanet.tscn"), # rescroucec
+	preload("res://scenes/planets/resourcePlanets/resourcePlanet.tscn"),
+	preload("res://scenes/planets/resourcePlanets/resourcePlanet.tscn"),
+	preload("res://scenes/planets/resourcePlanets/resourcePlanet.tscn"),
+	preload("res://scenes/objects/obstacles/asteroids/blackHole.tscn") # black hole
 	]
 
 var player = null
@@ -41,6 +47,9 @@ func setSeed(randSeed):
 # asteroid field, since the player is referenced in this function.
 func generate_field(playerInput) -> void:
 	
+	for child in get_children():
+		child.queue_free()
+	var pos := Vector3.ZERO
 	#if !multiplayer.is_server():
 		#return
 	
@@ -52,7 +61,7 @@ func generate_field(playerInput) -> void:
 	# RADIUS is 1 and index 1 is in the center of 0,1,2
 	# Add 0.5 and mult by GRID_SIZE to be in the global position center.
 	player.global_position = Vector3(RADIUS+0.5, RADIUS+0.5, RADIUS+0.5) * GRID_SIZE
-	#print(Vector3(RADIUS+0.5, RADIUS+0.5, RADIUS+0.5) * GRID_SIZE)
+	print(Vector3(RADIUS+0.5, RADIUS+0.5, RADIUS+0.5) * GRID_SIZE)
 	# You MUST use floor here, otherwise the player can become
 	# off center, because when integer division rounds "down"
 	# everything from -0.999 to 0.999 becomes zero, but that
@@ -69,7 +78,8 @@ func generate_field(playerInput) -> void:
 	# at the same position as the player.
 	#seed(83833)
 	# Create the cube of asteroids around the player
-	var pos:Vector3
+	
+	# var pos:Vector3 ==========================================
 	for i in WIDTH:
 		var matrix:=Array()
 		var matrix2:=Array()

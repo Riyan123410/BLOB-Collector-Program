@@ -17,12 +17,15 @@ signal levelChanged(levelNum)
 @export var exitButton : Button
 @export var creditButton : Button
 
+@onready var startGameSignal = $"/root/sceneSwitcher/startGameSignal"
+
 var isHost = 0
 var IPjoin = "127.0.0.1"
 var portJoin = "1024"
 var portHost = "1024"
 
 func _ready() -> void:
+	textIP.text = startGameSignal.ip
 	creditButton.visible = true
 
 func _on_host_pressed() -> void:
@@ -35,6 +38,7 @@ func _on_join_pressed() -> void:
 	isHost = 2
 	IPjoin = textIP.text
 	portJoin = int(textPort.text)
+	startGameSignal.ip = IPjoin
 	if (IPjoin != "" && portJoin != 0):
 		emit_signal("levelChanged", levelNum)
 		

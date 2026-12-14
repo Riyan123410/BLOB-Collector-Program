@@ -2,17 +2,18 @@
 
 [ext_resource type="Script" uid="uid://cklqbf2j71b1" path="res://scripts/sceneScripts/startGame.gd" id="1_lvhmg"]
 
-[node name="GameSetup" type="CanvasLayer" node_paths=PackedStringArray("rentLine", "fuelLine", "planetDistanceLine", "seedLine")]
+[node name="GameSetup" type="CanvasLayer" node_paths=PackedStringArray("rentLine", "fuelLine", "planetDistanceLine", "seedLine", "hpLine")]
 script = ExtResource("1_lvhmg")
 rentLine = NodePath("rentLine")
 fuelLine = NodePath("fuelLine")
 planetDistanceLine = NodePath("finalPlanetDistanceLine")
 seedLine = NodePath("seedLine")
+hpLine = NodePath("hpLine")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 anchors_preset = -1
 anchor_left = 0.5477431
-anchor_top = 0.39660493
+anchor_top = 0.30864197
 anchor_right = 0.7126736
 anchor_bottom = 0.7484568
 grow_horizontal = 2
@@ -29,6 +30,17 @@ anchor_bottom = 0.9521605
 grow_horizontal = 2
 grow_vertical = 2
 text = "Start"
+metadata/_edit_use_anchors_ = true
+
+[node name="hpLine" type="LineEdit" parent="."]
+anchors_preset = -1
+anchor_left = 0.71875
+anchor_top = 0.3132716
+anchor_right = 0.9644097
+anchor_bottom = 0.37885803
+grow_horizontal = 2
+grow_vertical = 2
+placeholder_text = "HP"
 metadata/_edit_use_anchors_ = true
 
 [node name="rentLine" type="LineEdit" parent="."]
@@ -78,13 +90,16 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="."]
 anchors_preset = -1
-anchor_left = 0.5564236
-anchor_top = 0.41666666
-anchor_right = 0.7048611
-anchor_bottom = 0.7160494
+anchor_left = 0.5581597
+anchor_top = 0.32407406
+anchor_right = 0.7065972
+anchor_bottom = 0.7268519
+offset_top = 1.5258789e-05
+offset_bottom = -3.0517578e-05
 grow_horizontal = 2
 grow_vertical = 2
-text = "Rent
+text = "HP
+Rent
 Fuel
 Home Planet Distance
 Seed"

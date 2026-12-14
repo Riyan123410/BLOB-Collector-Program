@@ -14,6 +14,7 @@ properties/1/replication_mode = 1
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqkch"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dovo2"]
+transparency = 1
 albedo_color = Color(0.78431374, 0.039215688, 0.19607843, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_qo7bc"]
@@ -61,7 +62,7 @@ material = SubResource("StandardMaterial3D_75vfm")
 
 [node name="Player" type="Node3D"]
 
-[node name="player3D" type="CharacterBody3D" parent="." node_paths=PackedStringArray("interactTrace", "head", "camera", "input")]
+[node name="player3D" type="CharacterBody3D" parent="." node_paths=PackedStringArray("interactTrace", "head", "camera", "input", "model")]
 floor_constant_speed = true
 platform_floor_layers = 4294967294
 script = ExtResource("1_3vyb7")
@@ -70,6 +71,7 @@ interactTrace = NodePath("Head/RayCast3D")
 head = NodePath("Head")
 camera = NodePath("Head/Camera3D")
 input = NodePath("Input")
+model = NodePath("Person1")
 
 [node name="Input" type="Node" parent="player3D"]
 script = ExtResource("2_dovo2")
